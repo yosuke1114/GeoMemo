@@ -1,0 +1,19 @@
+# メモ 0 件・Pro（DEBUG の既定）で地図の画面まで起動する
+appId: com.yokuro.geomemo
+tags:
+  - subflow
+---
+- launchApp:
+    clearState: true
+    arguments:
+      # DEBUG ビルドのテスト用起動モード（geomemo/UITestConfig.swift）
+      UITesting: "true"
+      hasCompletedOnboarding: "YES"
+      uiTestLocation: "35.6984,139.7731"
+      uiTestNotificationsAuthorized: "true"
+      uiTestOffline: "true"
+      uiTestDisableAnimations: "true"
+- extendedWaitUntil:
+    visible:
+      id: "listViewButton"
+    timeout: 20000

@@ -1,2 +1,5 @@
 build/
 xcuserdata/
+
+# E2E (Maestro) の出力・ビルド
+e2e-output/

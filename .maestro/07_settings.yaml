@@ -1,0 +1,51 @@
+# 設定: 外観の切り替え・地図のスタイル・末尾まで表示
+appId: com.yokuro.geomemo
+tags:
+  - smoke
+  - full
+---
+- runFlow: subflows/launch-empty.yaml
+- tapOn:
+    id: "nav.settings"
+- extendedWaitUntil:
+    visible:
+      id: "settings.back"
+    timeout: 10000
+- takeScreenshot: "07-settings-top"
+- scrollUntilVisible:
+    element:
+      id: "settings.appearance.dark"
+    direction: DOWN
+- tapOn:
+    id: "settings.appearance.dark"
+- takeScreenshot: "07-settings-forced-dark"
+- tapOn:
+    id: "settings.appearance.light"
+- takeScreenshot: "07-settings-forced-light"
+- tapOn:
+    id: "settings.appearance.system"
+- scrollUntilVisible:
+    element:
+      id: "settings.mapStyle.standard"
+    direction: DOWN
+- tapOn:
+    id: "settings.mapStyle.standard"
+- scrollUntilVisible:
+    element:
+      id: "settings.defaultRadius"
+    direction: DOWN
+- takeScreenshot: "07-settings-middle"
+- scrollUntilVisible:
+    element:
+      id: "settings.version"
+    direction: DOWN
+    timeout: 40000
+- takeScreenshot: "07-settings-bottom"
+- scrollUntilVisible:
+    element:
+      id: "settings.back"
+    direction: UP
+- tapOn:
+    id: "settings.back"
+- assertVisible:
+    id: "map.addMemo"

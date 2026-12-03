@@ -1,0 +1,39 @@
+# Free の上限（5 件）で「メモ追加」→ Paywall → 閉じる
+# 製品の取得はオフラインにしているので「利用できません＋再試行」の状態を見る。
+# 価格の表示・購入ボタンの有効化は StoreKit 構成ファイルが要るので XCUITest に残している。
+appId: com.yokuro.geomemo
+tags:
+  - full
+---
+- runFlow: subflows/launch-free-at-limit.yaml
+- tapOn:
+    id: "map.addMemo"
+- extendedWaitUntil:
+    visible:
+      id: "paywall.title"
+    timeout: 10000
+- takeScreenshot: "08-paywall-top"
+# 小さい画面・大きい文字では下に隠れているので、送りながら確かめる
+- scrollUntilVisible:
+    element:
+      id: "paywall.unavailable"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      id: "paywall.retry"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      id: "paywall.purchase"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      id: "paywall.restore"
+    direction: DOWN
+- takeScreenshot: "08-paywall-bottom"
+- tapOn:
+    id: "paywall.close"
+- assertVisible:
+    id: "map.addMemo"
+- assertNotVisible:
+    id: "paywall.title"

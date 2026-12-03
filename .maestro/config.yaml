@@ -1,0 +1,5 @@
+# Maestro ワークスペース設定。直下の flow だけを実行する（subflows/ は runFlow から呼ぶ部品）。
+flows:
+  - "*.yaml"
+excludeTags:
+  - subflow

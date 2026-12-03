@@ -1,0 +1,58 @@
+# メモを追加（固定した現在地で作成）→ 件数バッジ → リストに出る
+appId: com.yokuro.geomemo
+tags:
+  - smoke
+  - full
+---
+- runFlow: subflows/launch-empty.yaml
+- tapOn:
+    id: "map.addMemo"
+# 作成画面は「基本」だけで始まり、「詳細」は閉じている
+- extendedWaitUntil:
+    visible:
+      id: "editorTitleField"
+    timeout: 10000
+- assertVisible:
+    id: "editorLocationButton"
+- assertVisible:
+    id: "editor.save"
+- takeScreenshot: "02-editor-new"
+- scrollUntilVisible:
+    element:
+      id: "editorDetailsToggle"
+    direction: DOWN
+- assertNotVisible:
+    id: "editor.triggerConditions"
+- tapOn:
+    id: "editorDetailsToggle"
+- scrollUntilVisible:
+    element:
+      id: "editor.triggerConditions"
+    direction: DOWN
+- takeScreenshot: "02-editor-details"
+# 題の欄がナビゲーションバーの下に半分隠れた位置で止まると、タップが届かず入力されない。
+# 全体が見えるまで戻し、入力されたことを確かめてから保存する
+- scrollUntilVisible:
+    element:
+      id: "editorTitleField"
+    direction: UP
+    visibilityPercentage: 100
+    centerElement: true
+- tapOn:
+    id: "editorTitleField"
+- inputText: "E2E Memo"
+- assertVisible:
+    id: "editorTitleField"
+    text: "E2E Memo"
+- tapOn:
+    id: "editor.save"
+- extendedWaitUntil:
+    visible:
+      id: "nav.memoCount"
+    timeout: 10000
+- takeScreenshot: "02-map-one-memo"
+- runFlow: subflows/open-list.yaml
+- assertVisible: "E2E Memo"
+# オフラインのときの場所の名前（UITestConfig.stubbedPlaceName）
+- assertVisible: "(?i).*E2E Place.*"
+- takeScreenshot: "02-list-one-memo"

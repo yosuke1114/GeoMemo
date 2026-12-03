@@ -1,0 +1,21 @@
+# Free プランで上限（5 件）に達した状態で起動する
+appId: com.yokuro.geomemo
+tags:
+  - subflow
+---
+- launchApp:
+    clearState: true
+    arguments:
+      # DEBUG ビルドのテスト用起動モード（geomemo/UITestConfig.swift）
+      UITesting: "true"
+      hasCompletedOnboarding: "YES"
+      uiTestLocation: "35.6984,139.7731"
+      uiTestNotificationsAuthorized: "true"
+      uiTestOffline: "true"
+      uiTestDisableAnimations: "true"
+      seedDemoData: "true"
+      noProOverride: "true"
+- extendedWaitUntil:
+    visible:
+      id: "listViewButton"
+    timeout: 20000

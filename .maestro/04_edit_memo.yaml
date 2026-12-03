@@ -1,0 +1,29 @@
+# 詳細 → 編集 → 題を変えて更新 → 詳細とリストに反映
+appId: com.yokuro.geomemo
+tags:
+  - full
+---
+- runFlow: subflows/launch-seeded.yaml
+- runFlow: subflows/open-list.yaml
+- tapOn: "歯医者の予約を確認"
+- tapOn:
+    id: "detail.edit"
+- extendedWaitUntil:
+    visible:
+      id: "editorTitleField"
+    timeout: 10000
+- takeScreenshot: "04-editor-edit"
+# カーソルがどこに入るかは文字サイズで変わるので、題を消さずに文字を足し、「E2E を含む」ことだけ見る
+- tapOn:
+    id: "editorTitleField"
+- inputText: "E2E"
+- tapOn:
+    id: "editor.save"
+- assertVisible:
+    id: "detail.title"
+    text: ".*E2E.*"
+- takeScreenshot: "04-detail-edited"
+- tapOn:
+    id: "detail.back"
+- assertVisible: ".*E2E.*"
+- assertNotVisible: "歯医者の予約を確認"
