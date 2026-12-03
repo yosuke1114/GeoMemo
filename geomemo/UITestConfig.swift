@@ -50,6 +50,12 @@ nonisolated enum UITestConfig {
         return (latitude, longitude)
     }
 
+    /// `View.uiTestAnimationPolicy()` が使う。どのスレッドから呼ばれてもよい。
+    static func stripAnimations(_ transaction: inout Transaction) {
+        transaction.disablesAnimations = true
+        transaction.animation = nil
+    }
+
     /// UIKit のアニメーション（シート・画面遷移）を止める。アプリの生成時に 1 回だけ呼ぶ。
     @MainActor static func applyAnimationPolicy() {
         guard disablesAnimations else { return }
@@ -58,13 +64,15 @@ nonisolated enum UITestConfig {
 }
 
 extension View {
-    /// SwiftUI のアニメーションを止める（`-uiTestDisableAnimations` のときだけ）。
+    /// SwiftUI のアニメーションを止める（`-uiTestDisableAnimations` のときだけ。それ以外は何も足さない）。
+    @ViewBuilder
     func uiTestAnimationPolicy() -> some View {
-        transaction { transaction in
-            if UITestConfig.disablesAnimations {
-                transaction.disablesAnimations = true
-                transaction.animation = nil
-            }
+        if UITestConfig.disablesAnimations {
+            // SwiftUI は transaction のクロージャを描画スレッドから呼ぶことがある。メインアクターに隔離された
+            // クロージャを渡すと Swift 6 の実行時チェックで落ちるので、隔離のない関数を渡す。
+            transaction(UITestConfig.stripAnimations)
+        } else {
+            self
         }
     }
 }
