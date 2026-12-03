@@ -134,6 +134,7 @@ struct MemoDetailView: View {
                             .font(.title2.weight(memo.isUntitled ? .regular : .bold))
                             .foregroundColor(memo.isUntitled ? Brand.tertiaryText : Brand.primaryText)
                             .italic(memo.isUntitled)
+                            .accessibilityIdentifier("detail.title")
                         Spacer()
                     }
                     
@@ -449,6 +450,7 @@ struct MemoDetailView: View {
                         .contentShape(Rectangle())
                 }
                 .accessibilityLabel(String(localized: "Back"))
+                .accessibilityIdentifier("detail.back")
             }
             
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -469,6 +471,7 @@ struct MemoDetailView: View {
                             .contentShape(Rectangle())
                     }
                     .accessibilityLabel(memo.isFavorite ? "Remove from favorites" : "Add to favorites")
+                    .accessibilityIdentifier("detail.favorite")
 
                     ShareLink(item: shareText, subject: Text(memo.displayTitle)) {
                         Image(systemName: "square.and.arrow.up")
@@ -500,6 +503,7 @@ struct MemoDetailView: View {
                             .frame(minHeight: 44)
                             .contentShape(Rectangle())
                     }
+                    .accessibilityIdentifier("detail.edit")
                 }
             }
         }

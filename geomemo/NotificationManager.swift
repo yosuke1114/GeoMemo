@@ -86,6 +86,13 @@ class NotificationManager: NSObject, ObservableObject {
     }
 
     func checkAuthorizationStatus() {
+        #if DEBUG
+        // E2E: 通知を許可済みとして扱う（システムには問い合わせない）
+        if UITestConfig.stubsNotificationAuthorization {
+            authorizationStatus = .authorized
+            return
+        }
+        #endif
         Task {
             let settings = await UNUserNotificationCenter.current().notificationSettings()
             let presentation = NotificationPresentation(settings)

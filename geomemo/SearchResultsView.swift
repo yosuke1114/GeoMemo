@@ -21,6 +21,7 @@ struct SearchResultsView: View {
                     ForEach(memoResults) { memo in
                         MemoResultRow(memo: memo)
                             .onTapGesture { onMemoSelected(memo) }
+                            .accessibilityIdentifier("search.memoResult")
                         Divider().padding(.leading, 52)
                     }
                 }
@@ -39,6 +40,7 @@ struct SearchResultsView: View {
                         .font(.subheadline)
                         .foregroundColor(Brand.secondaryText)
                         .padding(24)
+                        .accessibilityIdentifier("search.noResults")
                 }
             }
         }

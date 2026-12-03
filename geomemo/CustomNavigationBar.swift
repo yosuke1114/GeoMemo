@@ -45,6 +45,7 @@ struct CustomNavigationBar: View {
                             .stroke(Brand.border, lineWidth: 1.5)
                     )
                     .accessibilityLabel("\(memoCount) memos")
+                    .accessibilityIdentifier("nav.memoCount")
             }
             
             // Watch Dashboard Button
@@ -56,6 +57,7 @@ struct CustomNavigationBar: View {
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(String(localized: "見守り"))
+            .accessibilityIdentifier("nav.watchDashboard")
 
             // Search Button
             Button(action: { withAnimation(.easeInOut(duration: 0.25)) { isSearching.toggle() } }) {
@@ -67,6 +69,7 @@ struct CustomNavigationBar: View {
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(String(localized: "Search"))
+            .accessibilityIdentifier("nav.search")
 
             // Settings Button
             Button(action: { showSettings = true }) {
@@ -78,6 +81,7 @@ struct CustomNavigationBar: View {
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(String(localized: "Settings"))
+            .accessibilityIdentifier("nav.settings")
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)

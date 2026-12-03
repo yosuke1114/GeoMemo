@@ -48,7 +48,7 @@ class StoreKitManager: ObservableObject {
     func loadProducts() async {
         isLoadingProducts = true
         #if DEBUG
-        if CommandLine.arguments.contains("-UITestEmptyProducts") {
+        if CommandLine.arguments.contains("-UITestEmptyProducts") || UITestConfig.isOffline {
             isLoadingProducts = false
             purchaseError = String(localized: "Product not available. Please try again later.")
             return

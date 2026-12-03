@@ -115,6 +115,7 @@ struct SettingsView: View {
                             }
                         }
                     }
+                    .accessibilityIdentifier("settings.appearance.\(mode.rawValue)")
                 }
             } header: {
                 Text("APPEARANCE")
@@ -139,6 +140,7 @@ struct SettingsView: View {
                             }
                         }
                     }
+                    .accessibilityIdentifier("settings.mapStyle.\(style.rawValue)")
                 }
             } header: {
                 Text("MAP STYLE")
@@ -156,6 +158,7 @@ struct SettingsView: View {
                             .foregroundColor(Brand.primaryText)
                     }
                 }
+                .accessibilityIdentifier("settings.defaultRadius")
             } header: {
                 Text("DEFAULTS")
             }
@@ -383,6 +386,7 @@ struct SettingsView: View {
                     Text("Version")
                         .foregroundColor(Brand.primaryText)
                 }
+                .accessibilityIdentifier("settings.version")
 
                 NavigationLink {
                     LicenseView()
@@ -429,6 +433,7 @@ struct SettingsView: View {
                     }
                     .foregroundColor(Brand.blue)
                 }
+                .accessibilityIdentifier("settings.back")
             }
         }
         .toolbar(.hidden, for: .tabBar)

@@ -50,6 +50,15 @@ struct ListTabView: View {
             case .tag(let t): return t.localizedName
             }
         }
+
+        /// テスト用の識別子（表示の文言に依らない）。
+        var accessibilityIdentifier: String {
+            switch self {
+            case .favorites: return "list.tab.favorites"
+            case .all:        return "list.tab.all"
+            case .tag(let t): return "list.tab.tag.\(t.rawValue)"
+            }
+        }
     }
 
     // MARK: - Computed Properties
@@ -106,6 +115,7 @@ struct ListTabView: View {
                         TextField(String(localized: "Search memos..."), text: $listSearchText)
                             .font(.body)
                             .foregroundColor(Brand.primaryText)
+                            .accessibilityIdentifier("list.searchField")
                         if !listSearchText.isEmpty {
                             Button(action: { listSearchText = "" }) {
                                 Image(systemName: "xmark.circle.fill")
@@ -140,6 +150,7 @@ struct ListTabView: View {
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 32)
                     }
+                    .accessibilityIdentifier("list.empty")
                     Spacer()
                 case .receivedOnly:
                     // 自分のメモが 0 件でも、受信した依頼は見えるようにする。
@@ -206,6 +217,7 @@ struct ListTabView: View {
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())
                 }
+                .accessibilityIdentifier("list.backToMap")
             }
 
             Spacer()
@@ -223,6 +235,7 @@ struct ListTabView: View {
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(String(localized: "Search"))
+            .accessibilityIdentifier("list.search")
 
             // 設定ボタン
             Button(action: { showSettings = true }) {
@@ -234,6 +247,7 @@ struct ListTabView: View {
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(String(localized: "Settings"))
+            .accessibilityIdentifier("list.settings")
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
@@ -401,6 +415,7 @@ struct ListTabView: View {
         .id(tab)
         .accessibilityLabel(tab.accessibilityLabel)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityIdentifier(tab.accessibilityIdentifier)
     }
 
     @ViewBuilder
@@ -451,6 +466,7 @@ struct ListTabView: View {
                      : String(localized: "No matching memos"))
                     .font(.body.weight(.medium))
                     .foregroundColor(Brand.secondaryText)
+                    .accessibilityIdentifier("list.noMatches")
                 Spacer()
             }
         } else {
@@ -496,6 +512,7 @@ struct ListTabView: View {
                     NavigationLink(destination: MemoDetailView(memo: memo)) {
                         MemoListRow(memo: memo, userLocation: locationManager.location?.coordinate)
                     }
+                    .accessibilityIdentifier("list.row")
                     .listRowInsets(EdgeInsets(top: 12, leading: 20, bottom: 12, trailing: 20))
                     .listRowSeparator(.visible, edges: .bottom)
                     .listRowSeparatorTint(Brand.primaryText.opacity(0.1))

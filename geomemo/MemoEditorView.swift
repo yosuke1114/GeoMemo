@@ -248,6 +248,7 @@ struct MemoEditorView: View {
                                 .contentShape(Rectangle())
                         }
                         .accessibilityLabel(String(localized: "Back"))
+                        .accessibilityIdentifier("editor.back")
 
                         Text(mode.navigationTitle)
                             .font(.body.weight(.bold))
@@ -269,6 +270,7 @@ struct MemoEditorView: View {
                             .font(.body.weight(.bold))
                             .foregroundColor(Brand.blue)
                     }
+                    .accessibilityIdentifier("editor.save")
                 }
             }
             .toolbarBackground(Brand.background, for: .navigationBar)
@@ -432,6 +434,7 @@ struct MemoEditorView: View {
                 .font(.body.weight(.bold))
                 .foregroundColor(.red)
         }
+        .accessibilityIdentifier("editor.delete")
         .frame(maxWidth: .infinity, alignment: .center)
         .padding(.top, 24)
         .padding(.bottom, 40)
@@ -570,6 +573,13 @@ struct MemoEditorView: View {
     private func reverseGeocode() {
         // 読み取り・場所の選び直しで座標が変わっても、この座標の名前として扱う
         let coordinate = currentCoordinate
+        #if DEBUG
+        // E2E（オフライン）では通信せず、決まった名前を入れる
+        if UITestConfig.isOffline {
+            applyGeocodedName(UITestConfig.stubbedPlaceName, for: coordinate)
+            return
+        }
+        #endif
         Task {
             let unknown = String(localized: "Unknown Location")
             let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)

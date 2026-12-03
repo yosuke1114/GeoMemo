@@ -85,6 +85,10 @@ class LiveActivityManager {
     /// 前面に戻ったときは、バックグラウンドで 0 → N 件になって始められなかった分の再試行と、staleDate の延長を兼ねる。
     /// - Parameter resetToIdle: 監視中の表示に戻す（起動時だけ）。それ以外は今の表示（到着・接近・ルート）のまま件数だけ変える。
     func startMonitoring(count: Int, resetToIdle: Bool = false) {
+        #if DEBUG
+        // E2E（オフライン）では Live Activity を出さない（画面の比較に Dynamic Island が写り込まないように）
+        if UITestConfig.isOffline { return }
+        #endif
         let plan = resolve(count: count)
         switch plan.action {
         case .none:

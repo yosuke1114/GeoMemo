@@ -530,6 +530,7 @@ struct MemoAdvancedSection: View {
             Text("TRIGGER CONDITIONS")
                 .font(.footnote.weight(.semibold))
                 .foregroundColor(Brand.primaryText.opacity(0.5))
+                .accessibilityIdentifier("editor.triggerConditions")
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
                 .padding(.bottom, 12)

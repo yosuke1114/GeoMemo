@@ -364,6 +364,10 @@ struct ContentView: View {
     }
 
     private func syncSharedMemosOnce() async {
+        #if DEBUG
+        // E2E（オフライン）では CloudKit に問い合わせない
+        if UITestConfig.isOffline { return }
+        #endif
         // プロフィール（表示名）が無くても取り込む。受信者としての名前の書き込みだけ、プロフィールがあるときに行う
         let me = profiles.first
         var importedCount = 0

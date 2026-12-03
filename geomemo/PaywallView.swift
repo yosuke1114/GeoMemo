@@ -26,6 +26,7 @@ struct PaywallView: View {
                         Text("GEOMEMO PRO")
                             .font(.title.weight(.heavy))
                             .foregroundStyle(Brand.primaryText)
+                            .accessibilityIdentifier("paywall.title")
 
                         Text(String(localized: "Unlock unlimited memos"))
                             .font(.body)
@@ -99,6 +100,7 @@ struct PaywallView: View {
                             Text(String(localized: "Product unavailable"))
                                 .font(.body.weight(.medium))
                                 .foregroundStyle(Brand.secondaryText)
+                                .accessibilityIdentifier("paywall.unavailable")
                             Button(action: {
                                 Task { await store.loadProducts() }
                             }) {
@@ -106,6 +108,7 @@ struct PaywallView: View {
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundStyle(Brand.blue)
                             }
+                            .accessibilityIdentifier("paywall.retry")
                         }
                     }
                     .padding(.top, 36)
@@ -143,6 +146,7 @@ struct PaywallView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
                     .disabled(store.purchaseInProgress || store.proProduct == nil)
+                    .accessibilityIdentifier("paywall.purchase")
                     .padding(.horizontal, 20)
 
                     // MARK: Restore
@@ -154,6 +158,7 @@ struct PaywallView: View {
                             .foregroundStyle(Brand.secondaryText)
                             .underline()
                     }
+                    .accessibilityIdentifier("paywall.restore")
                     .padding(.top, 16)
                     .disabled(store.purchaseInProgress)
 
@@ -177,6 +182,7 @@ struct PaywallView: View {
                             .frame(width: 18, height: 18)
                             .foregroundStyle(Brand.primaryText)
                     }
+                    .accessibilityIdentifier("paywall.close")
                 }
             }
             .onChange(of: store.isPro) { _, isPro in
