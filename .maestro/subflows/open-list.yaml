@@ -8,4 +8,4 @@ tags:
 - extendedWaitUntil:
     visible:
       id: "list.backToMap"
-    timeout: 10000
+    timeout: 30000

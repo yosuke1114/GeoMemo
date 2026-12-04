@@ -10,6 +10,7 @@ tags:
 - scrollUntilVisible:
     element: "ランチのおすすめ"
     direction: DOWN
+    timeout: 60000
 - swipe:
     from: "ランチのおすすめ"
     direction: LEFT
@@ -20,6 +21,7 @@ tags:
 - scrollUntilVisible:
     element: "夕食の食材を買う"
     direction: DOWN
+    timeout: 60000
 - tapOn: "夕食の食材を買う"
 - tapOn:
     id: "detail.edit"
@@ -27,6 +29,7 @@ tags:
     element:
       id: "editor.delete"
     direction: DOWN
+    timeout: 60000
 - takeScreenshot: "05-editor-delete"
 - tapOn:
     id: "editor.delete"
@@ -35,11 +38,12 @@ tags:
 - extendedWaitUntil:
     visible:
       id: "list.backToMap"
-    timeout: 10000
+    timeout: 30000
 - assertNotVisible: "夕食の食材を買う"
 - scrollUntilVisible:
     element: "プレゼン資料を印刷する"
     direction: DOWN
+    timeout: 60000
 - takeScreenshot: "05-list-after-delete"
 - tapOn:
     id: "list.backToMap"

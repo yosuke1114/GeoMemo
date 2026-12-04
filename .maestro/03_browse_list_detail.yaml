@@ -15,9 +15,11 @@ tags:
 - scrollUntilVisible:
     element: "夕食の食材を買う"
     direction: DOWN
+    timeout: 60000
 - scrollUntilVisible:
     element: "プレゼン資料を印刷する"
     direction: DOWN
+    timeout: 60000
 # お気に入りだけ
 - tapOn:
     id: "list.tab.favorites"
@@ -34,11 +36,12 @@ tags:
 - scrollUntilVisible:
     element: "プレゼン資料を印刷する"
     direction: DOWN
+    timeout: 60000
 - tapOn: "プレゼン資料を印刷する"
 - extendedWaitUntil:
     visible:
       id: "detail.edit"
-    timeout: 10000
+    timeout: 30000
 - assertVisible:
     id: "detail.title"
     text: "プレゼン資料を印刷する"

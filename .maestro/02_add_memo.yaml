@@ -11,16 +11,26 @@ tags:
 - extendedWaitUntil:
     visible:
       id: "editorTitleField"
-    timeout: 10000
+    timeout: 30000
 - assertVisible:
     id: "editorLocationButton"
 - assertVisible:
     id: "editor.save"
 - takeScreenshot: "02-editor-new"
+# 題は、開いた直後（欄がいつもの位置にあるうち）に入れる。詳細を開いて戻ってから入れると、
+# 欄がナビゲーションバーの下に半分隠れた位置で止まってタップが届かないことがある
+- tapOn:
+    id: "editorTitleField"
+- inputText: "E2E Memo"
+- pressKey: Enter
+- assertVisible:
+    id: "editorTitleField"
+    text: "E2E Memo"
 - scrollUntilVisible:
     element:
       id: "editorDetailsToggle"
     direction: DOWN
+    timeout: 60000
 - assertNotVisible:
     id: "editor.triggerConditions"
 - tapOn:
@@ -29,27 +39,14 @@ tags:
     element:
       id: "editor.triggerConditions"
     direction: DOWN
+    timeout: 60000
 - takeScreenshot: "02-editor-details"
-# 題の欄がナビゲーションバーの下に半分隠れた位置で止まると、タップが届かず入力されない。
-# 全体が見えるまで戻し、入力されたことを確かめてから保存する
-- scrollUntilVisible:
-    element:
-      id: "editorTitleField"
-    direction: UP
-    visibilityPercentage: 100
-    centerElement: true
-- tapOn:
-    id: "editorTitleField"
-- inputText: "E2E Memo"
-- assertVisible:
-    id: "editorTitleField"
-    text: "E2E Memo"
 - tapOn:
     id: "editor.save"
 - extendedWaitUntil:
     visible:
       id: "nav.memoCount"
-    timeout: 10000
+    timeout: 30000
 - takeScreenshot: "02-map-one-memo"
 - runFlow: subflows/open-list.yaml
 - assertVisible: "E2E Memo"

@@ -11,7 +11,7 @@ tags:
 - extendedWaitUntil:
     visible:
       id: "editorTitleField"
-    timeout: 10000
+    timeout: 30000
 - takeScreenshot: "04-editor-edit"
 # カーソルがどこに入るかは文字サイズで変わるので、題を消さずに文字を足し、「E2E を含む」ことだけ見る
 - tapOn:

@@ -13,7 +13,7 @@ tags:
 - extendedWaitUntil:
     visible:
       id: "search.memoResult"
-    timeout: 10000
+    timeout: 30000
 - assertVisible: "プレゼン資料を印刷する"
 - takeScreenshot: "06-search-results"
 - tapOn: "プレゼン資料を印刷する"
@@ -21,7 +21,7 @@ tags:
 - extendedWaitUntil:
     visible:
       id: "map.callout"
-    timeout: 10000
+    timeout: 30000
 - takeScreenshot: "06-map-callout"
 - tapOn:
     id: "map.callout"

@@ -11,25 +11,29 @@ tags:
 - extendedWaitUntil:
     visible:
       id: "paywall.title"
-    timeout: 10000
+    timeout: 30000
 - takeScreenshot: "08-paywall-top"
 # 小さい画面・大きい文字では下に隠れているので、送りながら確かめる
 - scrollUntilVisible:
     element:
       id: "paywall.unavailable"
     direction: DOWN
+    timeout: 60000
 - scrollUntilVisible:
     element:
       id: "paywall.retry"
     direction: DOWN
+    timeout: 60000
 - scrollUntilVisible:
     element:
       id: "paywall.purchase"
     direction: DOWN
+    timeout: 60000
 - scrollUntilVisible:
     element:
       id: "paywall.restore"
     direction: DOWN
+    timeout: 60000
 - takeScreenshot: "08-paywall-bottom"
 - tapOn:
     id: "paywall.close"

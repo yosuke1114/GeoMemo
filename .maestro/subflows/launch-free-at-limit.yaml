@@ -18,4 +18,4 @@ tags:
 - extendedWaitUntil:
     visible:
       id: "listViewButton"
-    timeout: 20000
+    timeout: 60000

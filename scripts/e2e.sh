@@ -67,6 +67,9 @@ while [ $# -gt 0 ]; do
   esac
 done
 
+# 新しいシミュレーターへのドライバーの導入は、Mac が混んでいると既定の待ち時間を超えることがある
+export MAESTRO_DRIVER_STARTUP_TIMEOUT="${MAESTRO_DRIVER_STARTUP_TIMEOUT:-300000}"
+
 command -v "$MAESTRO" >/dev/null || { echo "maestro が見つかりません（https://maestro.mobile.dev）" >&2; exit 2; }
 
 # ---- 組み合わせを決める -------------------------------------------------------
