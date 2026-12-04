@@ -12,6 +12,7 @@ struct MemoListRow: View {
     let userLocation: CLLocationCoordinate2D?
     
     @State private var mapSnapshot: UIImage?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     
     var body: some View {
         HStack(spacing: 12) {
@@ -53,7 +54,9 @@ struct MemoListRow: View {
                         .foregroundColor(memo.isUntitled ? Brand.tertiaryText : (memo.isDone ? Brand.secondaryText : Brand.primaryText))
                         .italic(memo.isUntitled)
                         .strikethrough(memo.isDone, color: Brand.primaryText.opacity(0.4))
-                        .lineLimit(1)
+                        // 1 行で「歯医者の予…」と切れないよう折り返す（大きな文字サイズでは 3 行まで）
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 
                 // Note
@@ -61,7 +64,7 @@ struct MemoListRow: View {
                     Text(memo.note)
                         .font(.subheadline)
                         .foregroundColor(Brand.primaryText.opacity(0.6))
-                        .lineLimit(1)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
                 }
                 
                 // Location Info

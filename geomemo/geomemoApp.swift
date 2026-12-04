@@ -254,7 +254,9 @@ struct geomemoApp: App {
         WindowGroup {
             SplashView()
                 .toastOverlay()
-                .preferredColorScheme(AppearanceMode(rawValue: appearanceMode)?.colorScheme)
+                // .preferredColorScheme だと表示中の設定画面に「ライト / システム」へ戻す変更が届かないため、
+                // ウインドウの外観を直接切り替える
+                .windowAppearance(AppearanceMode(rawValue: appearanceMode) ?? .system)
                 .onOpenURL { url in
                     handleDeepLink(url)
                 }

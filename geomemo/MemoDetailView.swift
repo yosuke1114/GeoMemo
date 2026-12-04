@@ -231,9 +231,7 @@ struct MemoDetailView: View {
                                 .foregroundColor(Brand.tertiaryText)
                                 .tracking(0.5)
                             Spacer()
-                            Image("ph-check-bold")
-                                .resizable()
-                                .frame(width: 18, height: 18)
+                            ScaledIcon("ph-check-bold", size: 18)
                                 .foregroundColor(Brand.blue)
                         }
                         .padding(.horizontal, 16)
@@ -301,9 +299,7 @@ struct MemoDetailView: View {
                             Spacer()
 
                             if memo.notifyOnEntry {
-                                Image("ph-check-bold")
-                                    .resizable()
-                                    .frame(width: 18, height: 18)
+                                ScaledIcon("ph-check-bold", size: 18)
                                     .foregroundColor(Brand.blue)
                             }
                         }
@@ -325,9 +321,7 @@ struct MemoDetailView: View {
                             Spacer()
 
                             if memo.notifyOnExit {
-                                Image("ph-check-bold")
-                                    .resizable()
-                                    .frame(width: 18, height: 18)
+                                ScaledIcon("ph-check-bold", size: 18)
                                     .foregroundColor(Brand.blue)
                             }
                         }
@@ -437,6 +431,8 @@ struct MemoDetailView: View {
             .frame(maxWidth: .infinity)
         }
         .frame(maxHeight: .infinity, alignment: .top)
+        // リスト・編集画面と同じ背景（ダークで詳細だけ真っ黒にならないように）
+        .background(Brand.background)
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
         .toolbar {

@@ -23,6 +23,33 @@ extension Color {
     }
 }
 
+// MARK: - Scaled Icon
+
+/// 画像アセット（Phosphor の SVG など）を Dynamic Type に合わせて拡大するアイコン。
+/// `size` は既定の文字サイズでの大きさ。大きな文字サイズでも `maxScale` 倍で頭打ちにして、
+/// 横に並ぶ部品（ナビゲーションバーなど）がはみ出さないようにする。
+struct ScaledIcon: View {
+    let name: String
+    let size: CGFloat
+    let maxScale: CGFloat
+    @ScaledMetric private var scaledSize: CGFloat
+
+    init(_ name: String, size: CGFloat, relativeTo textStyle: Font.TextStyle = .body, maxScale: CGFloat = 1.75) {
+        self.name = name
+        self.size = size
+        self.maxScale = maxScale
+        _scaledSize = ScaledMetric(wrappedValue: size, relativeTo: textStyle)
+    }
+
+    var body: some View {
+        let side = min(scaledSize, size * maxScale)
+        Image(name)
+            .resizable()
+            .scaledToFit()
+            .frame(width: side, height: side)
+    }
+}
+
 // MARK: - Appearance Mode
 
 enum AppearanceMode: String, CaseIterable {
@@ -44,6 +71,62 @@ enum AppearanceMode: String, CaseIterable {
         case .light: return .light
         case .dark: return .dark
         }
+    }
+}
+
+extension AppearanceMode {
+    var userInterfaceStyle: UIUserInterfaceStyle {
+        switch self {
+        case .system: return .unspecified
+        case .light: return .light
+        case .dark: return .dark
+        }
+    }
+}
+
+// MARK: - Window Appearance
+
+/// 外観の設定を、ウインドウの `overrideUserInterfaceStyle` に直接反映する。
+///
+/// `.preferredColorScheme` をルートに付けるだけだと、表示中のモーダル（設定の fullScreenCover）には
+/// 「ダーク → ライト / システム」に戻したときの変更が届かず、設定画面だけ暗いまま残る。
+/// ウインドウに付ければ、そのウインドウで表示中・これから表示するモーダルも含めて一度に切り替わる。
+private struct WindowAppearanceApplier: UIViewRepresentable {
+    let style: UIUserInterfaceStyle
+
+    func makeUIView(context: Context) -> ProbeView {
+        let view = ProbeView()
+        view.style = style
+        view.isUserInteractionEnabled = false
+        view.isAccessibilityElement = false
+        return view
+    }
+
+    func updateUIView(_ uiView: ProbeView, context: Context) {
+        uiView.style = style
+    }
+
+    final class ProbeView: UIView {
+        var style: UIUserInterfaceStyle = .unspecified {
+            didSet { applyStyle() }
+        }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            applyStyle()
+        }
+
+        private func applyStyle() {
+            guard let window, window.overrideUserInterfaceStyle != style else { return }
+            window.overrideUserInterfaceStyle = style
+        }
+    }
+}
+
+extension View {
+    /// このビューが載っているウインドウの外観（ライト / ダーク / システム）を設定する。
+    func windowAppearance(_ mode: AppearanceMode) -> some View {
+        background(WindowAppearanceApplier(style: mode.userInterfaceStyle).allowsHitTesting(false))
     }
 }
 

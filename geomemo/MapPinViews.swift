@@ -62,6 +62,8 @@ struct ClusterPinView: View {
 struct CalloutView: View {
     let memo: GeoMemo
     let onTap: () -> Void
+    /// 吹き出しの幅。文字サイズに合わせて広げ、画面からはみ出さないよう 320pt で頭打ち。
+    @ScaledMetric(relativeTo: .subheadline) private var calloutWidth: CGFloat = 220
 
     var body: some View {
         Button(action: onTap) {
@@ -71,20 +73,20 @@ struct CalloutView: View {
                         .font(.subheadline.weight(memo.isUntitled ? .regular : .bold))
                         .foregroundColor(memo.isUntitled ? Brand.tertiaryText : Brand.primaryText)
                         .italic(memo.isUntitled)
-                        .lineLimit(1)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(memo.locationName.isEmpty ? String(localized: "Unknown Location") : memo.locationName)
                         .font(.caption)
                         .foregroundColor(Brand.secondaryText)
-                        .lineLimit(1)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 4)
-                Image("ph-caret-right-bold")
-                    .resizable()
-                    .frame(width: 12, height: 12)
+                ScaledIcon("ph-caret-right-bold", size: 12, relativeTo: .subheadline)
                     .foregroundColor(Brand.blue)
             }
             .padding(12)
-            .frame(width: 220)
+            .frame(width: min(calloutWidth, 320))
             .background(Brand.surface)
             .cornerRadius(8)
             .shadow(color: .black.opacity(0.08), radius: 4, x: 0, y: 2)
@@ -167,7 +169,7 @@ struct ClusterListSheet: View {
                                         .font(.subheadline.weight(memo.isUntitled ? .regular : .semibold))
                                         .foregroundColor(memo.isUntitled ? Brand.tertiaryText : Brand.primaryText)
                                         .italic(memo.isUntitled)
-                                        .lineLimit(1)
+                                        .lineLimit(2)
                                     Text(memo.locationName.isEmpty ? String(localized: "Unknown Location") : memo.locationName)
                                         .font(.caption)
                                         .foregroundColor(Brand.secondaryText)

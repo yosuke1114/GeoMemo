@@ -207,9 +207,7 @@ struct ListTabView: View {
                     withAnimation(.easeInOut(duration: 0.3)) { showList = false }
                 }) {
                     HStack(spacing: 4) {
-                        Image("ph-arrow-left-bold")
-                            .resizable()
-                            .frame(width: 18, height: 18)
+                        ScaledIcon("ph-arrow-left-bold", size: 18, maxScale: 1.4)
                         Text("MAP")
                             .font(.body.weight(.bold))
                     }
@@ -227,11 +225,9 @@ struct ListTabView: View {
                 withAnimation(.easeInOut(duration: 0.25)) { isListSearching.toggle() }
                 if !isListSearching { listSearchText = "" }
             }) {
-                Image("ph-magnifying-glass-bold")
-                    .resizable()
-                    .frame(width: 20, height: 20)
+                ScaledIcon("ph-magnifying-glass-bold", size: 20, maxScale: 1.4)
                     .foregroundColor(isListSearching ? Brand.blue : Brand.primaryText)
-                    .frame(width: 44, height: 44)
+                    .frame(minWidth: 44, minHeight: 44)
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(String(localized: "Search"))
@@ -239,11 +235,9 @@ struct ListTabView: View {
 
             // 設定ボタン
             Button(action: { showSettings = true }) {
-                Image("ph-gear-six-bold")
-                    .resizable()
-                    .frame(width: 20, height: 20)
+                ScaledIcon("ph-gear-six-bold", size: 20, maxScale: 1.4)
                     .foregroundColor(Brand.primaryText)
-                    .frame(width: 44, height: 44)
+                    .frame(minWidth: 44, minHeight: 44)
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(String(localized: "Settings"))
@@ -392,6 +386,8 @@ struct ListTabView: View {
         } label: {
             VStack(spacing: 0) {
                 tabLabel(tab, isSelected: isSelected)
+                    // 横スクロールなので文字サイズに追従させるが、最大でもアクセシビリティ 2 段目で頭打ち
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                     .padding(.horizontal, 16)
                     .padding(.top, 12)
                     .padding(.bottom, 10)
@@ -427,11 +423,13 @@ struct ListTabView: View {
                 .foregroundColor(isSelected ? Color(hex: "E5484D") : Brand.secondaryText)
         case .all:
             Text(String(localized: "ALL"))
-                .font(.system(size: 13, weight: isSelected ? .bold : .medium))
+                .font(.footnote.weight(isSelected ? .bold : .medium))
+                .lineLimit(1)
                 .foregroundColor(isSelected ? Brand.primaryText : Brand.secondaryText)
         case .tag(let tag):
             Text(tag.localizedName)
-                .font(.system(size: 13, weight: isSelected ? .bold : .medium))
+                .font(.footnote.weight(isSelected ? .bold : .medium))
+                .lineLimit(1)
                 .foregroundColor(isSelected ? Brand.primaryText : Brand.secondaryText)
         }
     }

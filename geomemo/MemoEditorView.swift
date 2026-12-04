@@ -235,25 +235,31 @@ struct MemoEditorView: View {
                 }
             }
             .background(Brand.background)
+            .navigationTitle(mode.navigationTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    HStack(spacing: 12) {
-                        Button(action: { dismiss() }) {
-                            Image("ph-arrow-left-bold")
-                                .resizable()
-                                .frame(width: 20, height: 20)
-                                .foregroundColor(Brand.primaryText)
-                                .frame(width: 44, height: 44)
-                                .contentShape(Rectangle())
-                        }
-                        .accessibilityLabel(String(localized: "Back"))
-                        .accessibilityIdentifier("editor.back")
-
-                        Text(mode.navigationTitle)
-                            .font(.body.weight(.bold))
+                    Button(action: { dismiss() }) {
+                        Image("ph-arrow-left-bold")
+                            .resizable()
+                            .frame(width: 20, height: 20)
                             .foregroundColor(Brand.primaryText)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
                     }
+                    .accessibilityLabel(String(localized: "Back"))
+                    .accessibilityIdentifier("editor.back")
+                }
+
+                // 画面名は戻るボタンと同じ項目に入れると、iOS 26 以降のツールバー（Liquid Glass）では
+                // ボタンの丸の中に収められて見えなくなる。中央の項目として独立させる。
+                ToolbarItem(placement: .principal) {
+                    Text(mode.navigationTitle)
+                        .font(.body.weight(.bold))
+                        .foregroundColor(Brand.primaryText)
+                        .lineLimit(1)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("editor.title")
                 }
 
                 ToolbarItem(placement: .navigationBarTrailing) {

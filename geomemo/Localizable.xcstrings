@@ -7131,6 +7131,56 @@
           }
         }
       }
+    },
+    "Not signed in to iCloud. Sign in from iOS Settings to sync your memos." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud にサインインしていません。メモを同期するには、iOS の設定でサインインしてください。"
+          }
+        }
+      }
+    },
+    "Couldn't sync because the network is unavailable. Sync will resume automatically." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ネットワークに接続できないため、同期できませんでした。接続が戻ると自動で同期します。"
+          }
+        }
+      }
+    },
+    "Your iCloud storage is full, so memos can't be synced." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud の空き容量が足りないため、メモを同期できません。"
+          }
+        }
+      }
+    },
+    "iCloud is temporarily unavailable. Check your iCloud account in iOS Settings." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud を一時的に利用できません。iOS の設定で iCloud のアカウントを確認してください。"
+          }
+        }
+      }
+    },
+    "Couldn't sync with iCloud. Please try again later." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud と同期できませんでした。しばらくしてからもう一度お試しください。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

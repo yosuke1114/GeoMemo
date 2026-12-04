@@ -13,14 +13,15 @@ struct TagChip: View {
         Button(action: onTap) {
             HStack(spacing: 4) {
                 if let iconName {
-                    Image(iconName)
-                        .resizable()
-                        .frame(width: 12, height: 12)
+                    ScaledIcon(iconName, size: 12, relativeTo: .caption, maxScale: 2)
                         .foregroundStyle(foregroundColor)
                 }
+                // 「買い物」が「買い / 物」と割れないよう 1 行に固定する
                 Text(label)
                     .font(.caption.weight(.medium))
                     .foregroundStyle(foregroundColor)
+                    .lineLimit(1)
+                    .fixedSize()
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 5)
