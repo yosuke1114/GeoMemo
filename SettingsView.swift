@@ -663,9 +663,21 @@ struct LicenseView: View {
     var body: some View {
         List {
             Section {
-                Text("This app does not use any open source libraries.")
+                Text("This app uses the following open source resources.")
                     .font(.subheadline)
                     .foregroundColor(Brand.secondaryText)
+            }
+
+            // アイコン（Assets.xcassets の ph-*）
+            Section {
+                Text(verbatim: Self.phosphorLicense)
+                    .font(.caption.monospaced())
+                    .foregroundColor(Brand.secondaryText)
+                    .textSelection(.enabled)
+            } header: {
+                Text(verbatim: "Phosphor Icons")
+            } footer: {
+                Text(verbatim: "https://phosphoricons.com")
             }
         }
         .listStyle(.insetGrouped)
@@ -674,6 +686,31 @@ struct LicenseView: View {
         .navigationTitle("Licenses")
         .navigationBarTitleDisplayMode(.inline)
     }
+
+    /// Phosphor Icons（@phosphor-icons/core）の LICENSE の全文。法的な文面なので翻訳しない。
+    nonisolated static let phosphorLicense = """
+    MIT License
+
+    Copyright (c) 2023 Phosphor Icons
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy \
+    of this software and associated documentation files (the "Software"), to deal \
+    in the Software without restriction, including without limitation the rights \
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell \
+    copies of the Software, and to permit persons to whom the Software is \
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all \
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR \
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, \
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE \
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER \
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, \
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE \
+    SOFTWARE.
+    """
 }
 
 // Brand colors and Color(hex:) are defined in Theme.swift
