@@ -55,6 +55,7 @@ flow は `.maestro/subflows/launch-*.yaml` で、次の起動引数を付けて�
 | `-uiTestNotificationsAuthorized` | 通知を許可済みとして扱う |
 | `-uiTestOffline` | CloudKit・StoreKit の製品取得・APNs 登録・逆ジオコーディング・Live Activity を行わない |
 | `-uiTestDisableAnimations` | アニメーションを止める |
+| `-uiTestSyncError` | 起動時に「iCloud にサインインしていない」同期エラーを受けたことにする（設定画面の表示の確認用） |
 
 flow は表示の文言ではなく `accessibilityIdentifier`（`map.addMemo`、`list.row`、`editor.save` など）で操作するので、
 翻訳や文言を変えても壊れない。例外は、識別子を付けられないシステムの部品（確認のアラートと、行をスワイプして出るボタンの `Delete|削除`）と、テストデータの題。

@@ -182,6 +182,7 @@ struct PaywallView: View {
                             .frame(width: 18, height: 18)
                             .foregroundStyle(Brand.primaryText)
                     }
+                    .accessibilityLabel(Text("閉じる"))
                     .accessibilityIdentifier("paywall.close")
                 }
             }

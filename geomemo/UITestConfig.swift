@@ -15,6 +15,7 @@ import UIKit
 /// | `-uiTestNotificationsAuthorized` | 通知を許可済みとして扱う（許可ダイアログは出ない） |
 /// | `-uiTestOffline` | CloudKit・StoreKit の製品取得・APNs 登録・逆ジオコーディング・Live Activity を行わない |
 /// | `-uiTestDisableAnimations` | 画面遷移などのアニメーションを止める |
+/// | `-uiTestSyncError` | 起動時に「iCloud にサインインしていない」同期エラーを受けたことにする（設定画面の表示の確認用） |
 ///
 /// 既存の `-hasCompletedOnboarding YES`（オンボーディングを飛ばす）、`-seedDemoData`（デモのメモ 5 件）、
 /// `-noProOverride`（Free として動かす）と組み合わせて使う。Maestro からの渡し方は `.maestro/subflows/launch.yaml`。
@@ -38,6 +39,16 @@ nonisolated enum UITestConfig {
     static let stubsNotificationAuthorization = flag("-uiTestNotificationsAuthorized")
     static let isOffline = flag("-uiTestOffline")
     static let disablesAnimations = flag("-uiTestDisableAnimations")
+    static let simulatesSyncError = flag("-uiTestSyncError")
+
+    /// `-uiTestSyncError` で流す、CloudKit がアカウントなしのときに返すのと同じ形のエラー。
+    static var simulatedSyncError: NSError {
+        NSError(
+            domain: "CKErrorDomain",
+            code: 9, // CKError.Code.notAuthenticated
+            userInfo: [NSLocalizedDescriptionKey: "Unable to initialize without an iCloud account (CKAccountStatusNoAccount)"]
+        )
+    }
 
     /// オフラインのときに、逆ジオコーディングの代わりに入れる場所の名前。
     static let stubbedPlaceName = "E2E Place"

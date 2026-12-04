@@ -108,9 +108,7 @@ struct SettingsView: View {
                                 .foregroundColor(Brand.primaryText)
                             Spacer()
                             if appearanceMode == mode.rawValue {
-                                Image("ph-check-bold")
-                                    .resizable()
-                                    .frame(width: 14, height: 14)
+                                ScaledIcon("ph-check-bold", size: 14)
                                     .foregroundColor(Brand.blue)
                             }
                         }
@@ -133,9 +131,7 @@ struct SettingsView: View {
                                 .foregroundColor(Brand.primaryText)
                             Spacer()
                             if mapStyleRaw == style.rawValue {
-                                Image("ph-check-bold")
-                                    .resizable()
-                                    .frame(width: 14, height: 14)
+                                ScaledIcon("ph-check-bold", size: 14)
                                     .foregroundColor(Brand.blue)
                             }
                         }
@@ -637,9 +633,7 @@ private struct RadiusPickerSheet: View {
                                 .foregroundColor(Brand.primaryText)
                             Spacer()
                             if selectedRadius == option.value {
-                                Image("ph-check-bold")
-                                    .resizable()
-                                    .frame(width: 14, height: 14)
+                                ScaledIcon("ph-check-bold", size: 14)
                                     .foregroundColor(Brand.blue)
                             }
                         }

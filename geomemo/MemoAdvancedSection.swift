@@ -34,6 +34,15 @@ struct MemoAdvancedSection: View {
 
     @ObservedObject private var store = StoreKitManager.shared
     @State private var newItemText: String = ""
+    @ScaledMetric(relativeTo: .caption) private var tagColumnMinWidth: CGFloat = 80
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// 大きな文字サイズでは、説明と選択メニューを横に並べると「Immedi- / ately」と割れるので縦に積む。
+    private var settingRowLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout())
+    }
     @State private var newCustomTag: String = ""
     @State private var showCustomTagInput = false
     @State private var suggestedTags: [PresetTag] = []
@@ -268,7 +277,8 @@ struct MemoAdvancedSection: View {
             .padding(.top, 16)
 
             // プリセットタグ グリッド
-            let columns = [GridItem(.adaptive(minimum: 80), spacing: 8)]
+            // 列の最小幅も文字サイズに合わせて広げ、チップの文字が列からはみ出さないようにする
+            let columns = [GridItem(.adaptive(minimum: min(tagColumnMinWidth, 240)), spacing: 8)]
             LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
                 ForEach(PresetTag.allCases) { tag in
                     let isSelected = selectedTags.contains(tag.rawValue)
@@ -442,7 +452,7 @@ struct MemoAdvancedSection: View {
                         .background(Brand.primaryText.opacity(0.1))
                         .padding(.horizontal, 20)
 
-                    HStack {
+                    settingRowLayout {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("DWELL TIME")
                                 .font(.body.weight(.semibold))
@@ -451,7 +461,7 @@ struct MemoAdvancedSection: View {
                                 .font(.caption)
                                 .foregroundColor(Brand.secondaryText)
                         }
-                        Spacer()
+                        if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                         Picker("", selection: $dwellMinutes) {
                             Text("Immediately").tag(nil as Int?)
                             Text("5 min").tag(5 as Int?)
@@ -462,6 +472,7 @@ struct MemoAdvancedSection: View {
                         .pickerStyle(.menu)
                         .tint(Brand.blue)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 20)
                     .padding(.vertical, 12)
                     .transition(.opacity.combined(with: .move(edge: .top)))
@@ -472,7 +483,7 @@ struct MemoAdvancedSection: View {
                         .background(Brand.primaryText.opacity(0.1))
                         .padding(.horizontal, 20)
 
-                    HStack {
+                    settingRowLayout {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("EXIT DELAY")
                                 .font(.body.weight(.semibold))
@@ -481,7 +492,7 @@ struct MemoAdvancedSection: View {
                                 .font(.caption)
                                 .foregroundColor(Brand.secondaryText)
                         }
-                        Spacer()
+                        if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                         Picker("", selection: $exitDelayMinutes) {
                             Text("Immediately").tag(nil as Int?)
                             Text("5 min").tag(5 as Int?)
@@ -492,6 +503,7 @@ struct MemoAdvancedSection: View {
                         .pickerStyle(.menu)
                         .tint(Brand.blue)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 20)
                     .padding(.vertical, 12)
                     .transition(.opacity.combined(with: .move(edge: .top)))
