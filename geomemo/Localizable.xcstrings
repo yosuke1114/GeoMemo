@@ -3237,16 +3237,6 @@
         }
       }
     },
-    "This app does not use any open source libraries." : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このアプリはオープンソースライブラリを使用していません。"
-          }
-        }
-      }
-    },
     "This place is OK" : {
       "localizations" : {
         "ja" : {
@@ -7178,6 +7168,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iCloud と同期できませんでした。しばらくしてからもう一度お試しください。"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じる"
+          }
+        }
+      }
+    },
+    "This app uses the following open source resources." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアプリは、次のオープンソースの素材を使っています。"
+          }
+        }
+      }
+    },
+    "Update GeoMemo to the latest version to sync your memos." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メモを同期するには、GeoMemo を最新のバージョンに更新してください。"
           }
         }
       }
