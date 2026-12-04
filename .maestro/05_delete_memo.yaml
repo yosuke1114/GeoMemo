@@ -1,0 +1,53 @@
+# 削除: リストのスワイプと、編集画面の「削除」（確認つき）
+appId: com.yokuro.geomemo
+tags:
+  - full
+---
+- runFlow: subflows/launch-seeded.yaml
+- runFlow: subflows/open-list.yaml
+# 1) 行を左へスワイプして、出てきた「削除」を押す
+#    （スワイプで出るボタンには識別子を付けられないので、ここは文言（英日）で指定する）
+- scrollUntilVisible:
+    element: "ランチのおすすめ"
+    direction: DOWN
+    timeout: 60000
+- swipe:
+    from: "ランチのおすすめ"
+    direction: LEFT
+- takeScreenshot: "05-list-swipe-actions"
+- tapOn: "Delete|削除"
+- assertNotVisible: "ランチのおすすめ"
+# 2) 編集画面の下端の「削除」→ 確認のアラート
+- scrollUntilVisible:
+    element: "夕食の食材を買う"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "夕食の食材を買う"
+- tapOn:
+    id: "detail.edit"
+- scrollUntilVisible:
+    element:
+      id: "editor.delete"
+    direction: DOWN
+    timeout: 60000
+- takeScreenshot: "05-editor-delete"
+- tapOn:
+    id: "editor.delete"
+# システムのアラートのボタンには識別子を付けられないので、ここだけ文言（英日）で指定する
+- tapOn: "Delete|削除"
+- extendedWaitUntil:
+    visible:
+      id: "list.backToMap"
+    timeout: 30000
+- assertNotVisible: "夕食の食材を買う"
+- scrollUntilVisible:
+    element: "プレゼン資料を印刷する"
+    direction: DOWN
+    timeout: 60000
+- takeScreenshot: "05-list-after-delete"
+- tapOn:
+    id: "list.backToMap"
+# 5 件 − 2 件 = 3 件（件数バッジのラベルは言語で変わるので数字だけ見る）
+- assertVisible:
+    id: "nav.memoCount"
+    text: ".*3.*"

@@ -152,6 +152,15 @@ class LocationManager: NSObject, ObservableObject {
         manager.headingFilter = kCLHeadingFilterNone // すべての変化を即通知
         authorizationStatus = manager.authorizationStatus
         isPreciseLocation = manager.accuracyAuthorization == .fullAccuracy
+        #if DEBUG
+        // E2E: 現在地を固定し、許可済みとして扱う。CLLocationManager 側は未許可のままなので、
+        // 実際の位置の取得・許可ダイアログは起きない（要求は `manager.authorizationStatus` を見て止まる）。
+        if let stub = UITestConfig.stubbedCoordinate {
+            authorizationStatus = .authorizedAlways
+            isPreciseLocation = true
+            location = CLLocation(latitude: stub.latitude, longitude: stub.longitude)
+        }
+        #endif
         // アプリが終了している間、significant location change の購読は止まる。入れ替え中（円が登録済み）で
         // 「常に許可」なら、起動のたびに開始し直す（`didFinishLaunching` で生成される）。
         circleCache = readRegisteredCircle()

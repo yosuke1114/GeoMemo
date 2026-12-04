@@ -1,0 +1,29 @@
+# 起動 → 地図の画面 → 空のリスト → 地図に戻る
+appId: com.yokuro.geomemo
+tags:
+  - smoke
+  - full
+---
+- runFlow: subflows/launch-empty.yaml
+- assertVisible:
+    id: "map.addMemo"
+- assertVisible:
+    id: "map.currentLocation"
+- assertVisible:
+    id: "nav.search"
+- assertVisible:
+    id: "nav.settings"
+- assertNotVisible:
+    id: "nav.memoCount"
+# 許可は済みとして起動しているので、許可の案内バナーは出ない
+- assertNotVisible:
+    id: "mapGuidance.action"
+- takeScreenshot: "01-map-empty"
+- runFlow: subflows/open-list.yaml
+- assertVisible:
+    id: "list.empty"
+- takeScreenshot: "01-list-empty"
+- tapOn:
+    id: "list.backToMap"
+- assertVisible:
+    id: "map.addMemo"

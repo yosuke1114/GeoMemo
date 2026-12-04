@@ -19,7 +19,12 @@ final class GeoMemoAppDelegate: NSObject, UIApplicationDelegate {
     /// CloudKit の購読通知（依頼の到着・完了）を受け取るために APNs へ登録する。
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        #if DEBUG
+        // E2E（オフライン）では APNs に登録しない
+        if !UITestConfig.isOffline { application.registerForRemoteNotifications() }
+        #else
         application.registerForRemoteNotifications()
+        #endif
         // 領域の入退出でバックグラウンド起動されたときは、画面が作られない。位置と通知の受け口を、
         // ここで（画面より先に）作っておく。LocationManager はデリゲートを、NotificationManager は
         // 通知センターのデリゲートを、生成時に設定する。
@@ -207,7 +212,13 @@ struct geomemoApp: App {
         let isTestEnvironment = Bundle.allBundles.contains { $0.bundlePath.hasSuffix(".xctest") }
             || isUITesting
         if isTestEnvironment {
+            #if DEBUG
+            // iCloud の entitlement があると、インメモリでも既定（.automatic）では CloudKit の同期を始めようとする。
+            // テストでは明示的に切る（設定画面に同期エラーが出たり、実機のデバッグで同期されたりしないように）。
+            let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+            #else
             let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+            #endif
             return try! ModelContainer(for: schema, configurations: [config])
         }
 
@@ -234,6 +245,9 @@ struct geomemoApp: App {
         // 領域イベント・ウィジェットの完了待ちは、アプリと同じコンテナを使う
         // （UI テスト・in-memory のときに、サービスが実ストアを開かないように）。
         RegionEventService.shared.container = sharedModelContainer
+        #if DEBUG
+        UITestConfig.applyAnimationPolicy()
+        #endif
     }
 
     var body: some Scene {
@@ -249,6 +263,7 @@ struct geomemoApp: App {
                     Self.indexAllMemosInSpotlight()
                 }
                 #if DEBUG
+                .uiTestAnimationPolicy()
                 .onAppear {
                     // UITest 中は -seedDemoData フラグがある場合のみシード
                     // （それ以外の UITest では空状態を保証する）

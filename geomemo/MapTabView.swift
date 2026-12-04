@@ -440,6 +440,7 @@ struct MapTabView: View {
                             .overlay(Circle().stroke(Brand.border, lineWidth: 1))
                     }
                     .accessibilityLabel(String(localized: "Current location"))
+                    .accessibilityIdentifier("map.currentLocation")
 
                     // リスト画面へ遷移するボタン（compact のみ。2 ペインではリストが常に右に見えているので出さない）
                     if RootPaneLayout.showsPaneToggle(isSideBySide: horizontalSizeClass == .regular) {
@@ -510,6 +511,7 @@ struct MapTabView: View {
             // containerRelativeFrame はウインドウ幅基準になり、2 ペイン時にマップペインを
             // 押し広げてしまうため、親ペイン幅に追従する余白 + 上限幅で決める
             // （iPhone 402pt 幅で従来の 80% ≒ 322pt と同等）。
+            .accessibilityIdentifier("map.addMemo")
             .frame(maxWidth: 480)
             .padding(.horizontal, 40)
             .padding(.bottom, 16)
@@ -672,6 +674,7 @@ struct MapTabView: View {
                 TextField("Search memos & places...", text: $searchText)
                     .textFieldStyle(.plain)
                     .font(.body)
+                    .accessibilityIdentifier("search.field")
                     .onChange(of: searchText) { _, newValue in
                         searchDebounceTask?.cancel()
                         if newValue.isEmpty {
@@ -707,6 +710,7 @@ struct MapTabView: View {
                 }
                 .font(.subheadline.weight(.medium))
                 .foregroundColor(Brand.blue)
+                .accessibilityIdentifier("search.cancel")
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 10)

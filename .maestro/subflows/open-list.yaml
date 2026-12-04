@@ -1,0 +1,11 @@
+# 地図からリストを開く（compact 幅）
+appId: com.yokuro.geomemo
+tags:
+  - subflow
+---
+- tapOn:
+    id: "listViewButton"
+- extendedWaitUntil:
+    visible:
+      id: "list.backToMap"
+    timeout: 30000

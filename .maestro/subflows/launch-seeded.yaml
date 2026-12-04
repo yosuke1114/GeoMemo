@@ -1,0 +1,20 @@
+# デモのメモ 5 件（DemoDataSeeder）を入れて起動する
+appId: com.yokuro.geomemo
+tags:
+  - subflow
+---
+- launchApp:
+    clearState: true
+    arguments:
+      # DEBUG ビルドのテスト用起動モード（geomemo/UITestConfig.swift）
+      UITesting: "true"
+      hasCompletedOnboarding: "YES"
+      uiTestLocation: "35.6984,139.7731"
+      uiTestNotificationsAuthorized: "true"
+      uiTestOffline: "true"
+      uiTestDisableAnimations: "true"
+      seedDemoData: "true"
+- extendedWaitUntil:
+    visible:
+      id: "listViewButton"
+    timeout: 60000

@@ -1,0 +1,46 @@
+# 検索: 地図の検索（メモ → 地図で吹き出し → 詳細）と、リスト内の検索
+appId: com.yokuro.geomemo
+tags:
+  - full
+---
+- runFlow: subflows/launch-seeded.yaml
+- tapOn:
+    id: "nav.search"
+- tapOn:
+    id: "search.field"
+# 「プレゼン資料を印刷する」のメモ本文にだけ含まれる文字（場所の候補は通信に依るので見ない）
+- inputText: "A4"
+- extendedWaitUntil:
+    visible:
+      id: "search.memoResult"
+    timeout: 30000
+- assertVisible: "プレゼン資料を印刷する"
+- takeScreenshot: "06-search-results"
+- tapOn: "プレゼン資料を印刷する"
+# 地図がそのメモへ動き、吹き出しが出る
+- extendedWaitUntil:
+    visible:
+      id: "map.callout"
+    timeout: 30000
+- takeScreenshot: "06-map-callout"
+- tapOn:
+    id: "map.callout"
+- assertVisible:
+    id: "detail.title"
+    text: "プレゼン資料を印刷する"
+- tapOn:
+    id: "detail.back"
+# リスト内の検索
+- runFlow: subflows/open-list.yaml
+- tapOn:
+    id: "list.search"
+- tapOn:
+    id: "list.searchField"
+- inputText: "A4"
+- assertVisible: "プレゼン資料を印刷する"
+- assertNotVisible: "夕食の食材を買う"
+- takeScreenshot: "06-list-search"
+- eraseText: 2
+- inputText: "zzqqxx"
+- assertVisible:
+    id: "list.noMatches"

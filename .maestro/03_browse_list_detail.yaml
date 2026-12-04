@@ -1,0 +1,55 @@
+# デモのメモ 5 件 → リスト → タブで絞り込み → 詳細 → お気に入り
+appId: com.yokuro.geomemo
+tags:
+  - smoke
+  - full
+---
+- runFlow: subflows/launch-seeded.yaml
+- assertVisible:
+    id: "nav.memoCount"
+- takeScreenshot: "03-map-seeded"
+- runFlow: subflows/open-list.yaml
+- assertVisible: "歯医者の予約を確認"
+- takeScreenshot: "03-list-all"
+# 大きい文字サイズでは 5 件が 1 画面に収まらないので、送って確かめる
+- scrollUntilVisible:
+    element: "夕食の食材を買う"
+    direction: DOWN
+    timeout: 60000
+- scrollUntilVisible:
+    element: "プレゼン資料を印刷する"
+    direction: DOWN
+    timeout: 60000
+# お気に入りだけ
+- tapOn:
+    id: "list.tab.favorites"
+- assertVisible: "ランチのおすすめ"
+- assertNotVisible: "プレゼン資料を印刷する"
+- takeScreenshot: "03-list-favorites"
+# タグ（仕事 = 1）で絞り込む
+- tapOn:
+    id: "list.tab.tag.1"
+- assertVisible: "プレゼン資料を印刷する"
+- assertNotVisible: "ランチのおすすめ"
+- tapOn:
+    id: "list.tab.all"
+- scrollUntilVisible:
+    element: "プレゼン資料を印刷する"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "プレゼン資料を印刷する"
+- extendedWaitUntil:
+    visible:
+      id: "detail.edit"
+    timeout: 30000
+- assertVisible:
+    id: "detail.title"
+    text: "プレゼン資料を印刷する"
+- takeScreenshot: "03-detail"
+- tapOn:
+    id: "detail.favorite"
+- tapOn:
+    id: "detail.back"
+- tapOn:
+    id: "list.tab.favorites"
+- assertVisible: "プレゼン資料を印刷する"
